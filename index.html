@@ -714,6 +714,30 @@ nav {
 .nav-btn span { font-size: 8.5px; letter-spacing: 0; }
 .cc-toggle { width:100%; padding:12px; margin-bottom:14px; border-radius:12px; border:1.5px solid rgba(108,71,217,0.45); background:rgba(108,71,217,0.07); color:#6c47d9; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; touch-action:manipulation; }
 .cc-toggle.open { background:#6c47d9; color:#fff; }
+
+.cs-tap { position:relative; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .1s, background .15s; }
+.cs-tap:active { transform:scale(.97); background:rgba(108,71,217,0.16); }
+.cs-plus { position:absolute; top:7px; right:8px; width:20px; height:20px; border-radius:50%; background:#6c47d9; color:#fff; font-size:12px; line-height:20px; text-align:center; font-weight:700; }
+.loan-old { font-size:12px; color:var(--text-mid); background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:9px 11px; margin:2px 0 12px; line-height:1.7; }
+.loan-mode { padding:10px 4px; border-radius:10px; border:1.5px solid var(--border); background:var(--surface2); color:var(--text-dim); font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; touch-action:manipulation; }
+.loan-mode.on { border-color:var(--gold); background:var(--gold-dim); color:var(--gold); }
+/* ── CARD SHEET ── */
+.cs-quick { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+.cs-quick button { display:flex; align-items:center; gap:10px; text-align:left; padding:12px 12px; border-radius:14px; border:1.5px solid rgba(108,71,217,0.35); background:rgba(108,71,217,0.07); color:#6c47d9; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .1s, background .15s; }
+.cs-quick button:active { transform:scale(.97); background:rgba(108,71,217,0.16); }
+.cs-quick .qi { width:38px; height:38px; flex-shrink:0; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:19px; background:rgba(108,71,217,0.14); }
+.cs-quick .qt small { display:block; font-size:10px; font-weight:500; color:var(--text-dim); margin-top:1px; }
+.ccm-ov { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:10001; display:none; align-items:flex-end; justify-content:center; }
+.ccm-ov.show { display:flex; }
+.ccm-sheet { width:100%; max-width:520px; max-height:90vh; max-height:90dvh; display:flex; flex-direction:column; overflow:hidden; background:var(--surface); border-radius:20px 20px 0 0; padding:0; animation:ccmUp .22s ease both; -webkit-overflow-scrolling:touch; }
+@keyframes ccmUp { from{transform:translateY(40px);opacity:0} to{transform:none;opacity:1} }
+.ccm-scroll { flex:1; min-height:0; overflow-y:auto; padding:16px 16px 8px; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+.ccm-foot { flex-shrink:0; padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px)); background:var(--surface); border-top:1px solid var(--border); z-index:2; }
+.ccm-foot .btn { margin:0; }
+.ccm-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; font-weight:700; font-size:15px; color:#6c47d9; }
+.ccm-x { border:none; background:var(--surface2); color:var(--text-mid); width:32px; height:32px; border-radius:50%; font-size:16px; cursor:pointer; }
+.ccm-chips { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 12px; }
+.ccm-chips button { padding:6px 10px; border-radius:16px; border:1.5px solid rgba(108,71,217,0.35); background:transparent; color:#6c47d9; font-family:inherit; font-size:11px; font-weight:700; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -970,41 +994,6 @@ nav {
       </div>
       <button class="btn btn-blue" onclick="processTransfer()">🔄 &nbsp; ટ્રાન્સફર કરો</button>
     </div>
-    <button id="tfCcBtn" class="cc-toggle" onclick="toggleCcBox('tfCcWrap','tfCcBtn')">💳 Credit Card &nbsp;▼</button>
-    <div id="tfCcWrap" style="display:none">
-    <!-- CREDIT CARD PAYMENT -->
-    <div class="card">
-      <div class="card-title"><div class="card-title-dot" style="background:#6c47d9"></div> 💳 Credit Card ભરપાઈ (Payment)</div>
-      <div class="form-row">
-        <div>
-          <label class="field-label">કયું કાર્ડ</label>
-          <select id="cpCard" onchange="cpUpdateInfo()"></select>
-        </div>
-        <div>
-          <label class="field-label">કઈ બેંકમાંથી</label>
-          <select id="cpBank"></select>
-        </div>
-      </div>
-      <div id="cpInfo" style="font-size:12px;color:var(--text-mid);margin:2px 0 10px"></div>
-      <div class="form-row">
-        <div>
-          <label class="field-label">રકમ (₹)</label>
-          <input type="number" id="cpAmt" placeholder="0.00">
-        </div>
-        <div>
-          <label class="field-label">તારીખ</label>
-          <input type="date" id="cpDate">
-        </div>
-      </div>
-      <button class="btn btn-outline" onclick="cpFillFull()" style="padding:10px;margin-bottom:10px">પૂરી બાકી રકમ ભરો</button>
-      <button class="btn btn-blue" onclick="processCardPay()" style="background:linear-gradient(135deg,#6c47d9,#8a63f2)">💳 &nbsp; ભરપાઈ કરો</button>
-    </div>
-    <!-- CARD TRANSFERS HISTORY -->
-    <div class="card">
-      <div class="card-title"><div class="card-title-dot" style="background:#6c47d9"></div> 💳 કાર્ડ ટ્રાન્ઝેક્શન (ક્યાંથી ➔ ક્યાં)</div>
-      <div id="ccTfList"></div>
-    </div>
-    </div>
     <!-- DELETED TRANSFERS / RECOVERY -->
     <div class="card">
       <div class="card-title"><div class="card-title-dot" style="background:var(--red)"></div> ♻️ ડીલીટ થયેલા ટ્રાન્સફર (રિકવરી)</div>
@@ -1022,11 +1011,11 @@ nav {
       <div class="form-row">
         <div>
           <label class="field-label">વ્યક્તિ</label>
-          <select id="loanPersonSelect"></select>
+          <select id="loanPersonSelect" onchange="loanFormUpdate()"></select>
         </div>
         <div>
           <label class="field-label">પ્રકાર</label>
-          <select id="loanType">
+          <select id="loanType" onchange="loanFormUpdate()">
             <option value="Given">લોન આપી</option>
             <option value="Taken">લોન લીધી</option>
             <option value="Recovery">પરત મળી (+)</option>
@@ -1034,67 +1023,29 @@ nav {
           </select>
         </div>
       </div>
+      <div class="form-row full" id="loanNewNameRow" style="display:none">
+        <div>
+          <label class="field-label">નવું નામ</label>
+          <input type="text" id="loanNewName" placeholder="વ્યક્તિનું નામ લખો" oninput="loanFormUpdate()">
+        </div>
+      </div>
+      <div class="loan-old" id="loanOldInfo"></div>
+      <div id="loanModeRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <button type="button" id="loanModeAdd" class="loan-mode on" onclick="setLoanMode('add')">➕ નવું એડવાન્સ ઉમેરો</button>
+        <button type="button" id="loanModeTotal" class="loan-mode" onclick="setLoanMode('total')">🔁 ટોટલ એડવાન્સ</button>
+      </div>
       <div class="form-row">
         <div>
-          <label class="field-label">રકમ (₹)</label>
-          <input type="number" id="loanAmt" placeholder="0.00">
+          <label class="field-label" id="loanAmtLbl">રકમ (₹)</label>
+          <input type="number" inputmode="decimal" id="loanAmt" placeholder="0.00" oninput="loanFormUpdate()">
         </div>
         <div>
           <label class="field-label">બેંક</label>
           <select id="loanBank"></select>
         </div>
       </div>
+      <div class="cw-prev" id="loanPrev" style="display:none;background:var(--gold-dim)"></div>
       <button class="btn btn-green" style="background:linear-gradient(135deg,var(--gold),#e6a820);color:#1a1505;box-shadow:0 4px 20px rgba(255,193,77,0.25)" onclick="addLoan()">✓ &nbsp; સેવ કરો</button>
-    </div>
-    <button id="loanCcBtn" class="cc-toggle" onclick="toggleCcBox('loanCcWrap','loanCcBtn')">💳 Credit Card &nbsp;▼</button>
-    <div id="loanCcWrap" style="display:none">
-    <!-- CREDIT CARD CASH WITHDRAWAL (LOAN) -->
-    <div class="card">
-      <div class="card-title"><div class="card-title-dot" style="background:#6c47d9"></div> 💳 Credit Card માંથી લોન / કેશ ઉપાડ</div>
-      <div class="form-row">
-        <div>
-          <label class="field-label">કયું કાર્ડ</label>
-          <select id="cwCard" onchange="cwUpdateInfo()"></select>
-        </div>
-        <div>
-          <label class="field-label">કઈ બેંકમાં જમા</label>
-          <select id="cwBank"></select>
-        </div>
-      </div>
-      <div id="cwInfo" style="font-size:12px;color:var(--text-mid);margin:2px 0 10px"></div>
-      <div class="form-row">
-        <div>
-          <label class="field-label">ઉપાડની રકમ (₹)</label>
-          <input type="number" id="cwAmt" placeholder="0.00" oninput="cwUpdateInfo()">
-        </div>
-        <div>
-          <label class="field-label">તારીખ</label>
-          <input type="date" id="cwDate">
-        </div>
-      </div>
-      <div class="form-row">
-        <div>
-          <label class="field-label">ચાર્જ કેવી રીતે</label>
-          <select id="cwMode" onchange="cwUpdateInfo()">
-            <option value="pct">ટકા (%)</option>
-            <option value="flat">ફિક્સ રકમ (₹)</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label" id="cwChgLbl">ચાર્જ (%)</label>
-          <input type="number" id="cwChg" placeholder="જેમ કે 2.5" oninput="cwUpdateInfo()">
-        </div>
-      </div>
-      <div class="form-row full" id="cwMinRow">
-        <div>
-          <label class="field-label">ઓછામાં ઓછો ચાર્જ ₹ (વૈકલ્પિક)</label>
-          <input type="number" id="cwMin" placeholder="જેમ કે 500" oninput="cwUpdateInfo()">
-        </div>
-      </div>
-      <div class="cw-prev" id="cwPreview">રકમ દાખલ કરો.</div>
-      <button class="btn btn-blue" onclick="processCardCash()" style="background:linear-gradient(135deg,#6c47d9,#8a63f2)">💵 &nbsp; કેશ ઉપાડ સેવ કરો</button>
-    </div>
-    <div id="ccLoanList"></div>
     </div>
     <div id="loanTablesInScreen"></div>
   </section>
@@ -1104,11 +1055,6 @@ nav {
     <div class="sec-head">
       <div class="sec-head-icon" style="background:rgba(108,71,217,0.12)">💳</div>
       ક્રેડિટ કાર્ડ
-    </div>
-    <div class="cs-quick">
-      <button onclick="showSec('entry')">🛍 &nbsp;ખર્ચ એન્ટ્રી</button>
-      <button onclick="showSec('loan')">💵 &nbsp;કેશ ઉપાડ</button>
-      <button onclick="showSec('transfer')">💳 &nbsp;ભરપાઈ</button>
     </div>
     <div id="csCards"></div>
     <div class="card">
@@ -1313,6 +1259,10 @@ nav {
 <!-- Hidden print area -->
 <div id="reportPrintArea"></div>
 
+
+<div class="ccm-ov" id="ccmOv" onclick="if(event.target===this)ccmClose()">
+  <div class="ccm-sheet"><div class="ccm-scroll" id="ccmBody"></div><div class="ccm-foot" id="ccmFoot"></div></div>
+</div>
 <script>
 // FIREBASE
 const firebaseConfig={apiKey:"AIzaSyCD8mmRpN-iju_TmyEqganjmdTy3twOjvM",databaseURL:"https://gopi-a-default-rtdb.firebaseio.com"};
@@ -1457,7 +1407,10 @@ function renderBanks() {
   tot.innerHTML = `<span>₹</span>${fmt(total)}`;
   tot.style.color = total >= 0 ? 'var(--green)' : 'var(--red)';
   updateCategories();
-  document.getElementById('loanPersonSelect').innerHTML = db.cats.loan.map(c=>`<option>${c}</option>`).join('');
+  { const _ls=document.getElementById('loanPersonSelect'); const _cur=_ls.value;
+    _ls.innerHTML = db.cats.loan.map(c=>`<option>${escH(c)}</option>`).join('') + '<option value="__new__">➕ નવું નામ ઉમેરો</option>';
+    if(_cur && [..._ls.options].some(o=>o.value===_cur)) _ls.value=_cur;
+    if(typeof loanFormUpdate==='function') loanFormUpdate(); }
   refreshAllBankDropdowns();
 }
 
@@ -1847,31 +1800,88 @@ function processTransfer() {
 }
 
 // LOAN
+let loanMode = 'add';
+function loanPerson(){
+  const sel = document.getElementById('loanPersonSelect').value;
+  if(sel==='__new__') return (document.getElementById('loanNewName').value||'').trim();
+  return sel;
+}
+function setLoanMode(m){ loanMode=m; loanFormUpdate(); }
+function loanFormUpdate(){
+  const sel = document.getElementById('loanPersonSelect');
+  if(!sel) return;
+  const isNew = sel.value==='__new__';
+  document.getElementById('loanNewNameRow').style.display = isNew ? '' : 'none';
+  const t = document.getElementById('loanType').value;
+  const p = loanPerson();
+  const adv = t==='Given'||t==='Taken';
+  document.getElementById('loanModeRow').style.display = adv ? 'grid' : 'none';
+  if(!adv) loanMode='add';
+  document.getElementById('loanModeAdd').classList.toggle('on', loanMode==='add');
+  document.getElementById('loanModeTotal').classList.toggle('on', loanMode==='total');
+  const g = (db.loans||[]).find(l=>l.person===p&&l.type==='Given');
+  const tk = (db.loans||[]).find(l=>l.person===p&&l.type==='Taken');
+  const info = document.getElementById('loanOldInfo');
+  if(!p){ info.innerHTML='👤 વ્યક્તિ પસંદ કરો અથવા નવું નામ લખો.'; }
+  else if(!g && !tk){ info.innerHTML=`👤 <b>${escH(p)}</b> — જૂનું એડવાન્સ નથી (નવું).`; }
+  else {
+    info.innerHTML = `👤 <b>${escH(p)}</b> — જૂનું એડવાન્સ` +
+      (g?`<br>લેવાના (આપેલ): <b style="color:var(--green)">₹${fmt(g.rem)}</b>`:'') +
+      (tk?`<br>દેવાના (લીધેલ): <b style="color:var(--red)">₹${fmt(tk.rem)}</b>`:'');
+  }
+  const lbl = document.getElementById('loanAmtLbl');
+  lbl.textContent = (adv && loanMode==='total') ? 'ટોટલ એડવાન્સ (₹)' : 'રકમ (₹)';
+  const pv = document.getElementById('loanPrev');
+  const a = parseFloat(document.getElementById('loanAmt').value)||0;
+  if(adv && loanMode==='total' && a>0){
+    const old = (t==='Given'?g:tk) ? (t==='Given'?g:tk).rem : 0;
+    const diff = a - old;
+    pv.style.display='';
+    pv.innerHTML = `ટોટલ: <b>₹${fmt(a)}</b><br>જૂનું એડવાન્સ (માઇનસ): <b style="color:var(--red)">− ₹${fmt(old)}</b><br>` +
+      (diff>0 ? `નવું ઉમેરાશે: <b style="color:var(--green)">₹${fmt(diff)}</b> (બેંકમાં ફક્ત આટલી જ અસર)`
+              : `<b style="color:var(--red)">ટોટલ જૂના એડવાન્સ (₹${fmt(old)}) કરતાં વધુ હોવો જોઈએ</b>`);
+  } else pv.style.display='none';
+}
 function addLoan() {
-  const a = parseFloat(document.getElementById('loanAmt').value);
-  const p = document.getElementById('loanPersonSelect').value;
+  const p = loanPerson();
   const t = document.getElementById('loanType').value;
   const b = document.getElementById('loanBank').value;
+  let a = parseFloat(document.getElementById('loanAmt').value);
+  if(!p) { toast('વ્યક્તિનું નામ દાખલ કરો','var(--red)'); return; }
   if(!a) { toast('રકમ દાખલ કરો','var(--red)'); return; }
+  const adv = t==='Given'||t==='Taken';
+  if(adv && loanMode==='total'){
+    const ex0 = db.loans.find(l=>l.person===p&&l.type===t);
+    const old = ex0 ? ex0.rem : 0;
+    a = a - old;
+    if(a<=0){ toast('ટોટલ જૂના એડવાન્સ (₹'+fmt(old)+') કરતાં વધુ હોવો જોઈએ','var(--red)'); return; }
+  }
+  // નવું નામ — યાદીમાં સેવ
+  if(!db.cats.loan.includes(p)) db.cats.loan.push(p);
+  const today = new Date().toISOString().split('T')[0];
   if(t==='Recovery'||t==='Return') {
     const tg = t==='Recovery'?'Given':'Taken';
     const ex = db.loans.find(l=>l.person===p&&l.type===tg);
     if(ex) {
       ex.rem-=a;
       db.banks[b]+=(t==='Recovery'?a:-a);
-      db.entries.unshift({id:Date.now(),date:new Date().toISOString().split('T')[0],cat:`Loan ${t}: ${p}`,note:'Settlement',bank:b,amt:a,type:(t==='Recovery'?'Income':'Expense'),isLoan:true});
+      db.entries.unshift({id:Date.now(),date:today,cat:`Loan ${t}: ${p}`,note:'Settlement',bank:b,amt:a,type:(t==='Recovery'?'Income':'Expense'),isLoan:true});
       if(ex.rem<=0) db.loans=db.loans.filter(l=>l.id!==ex.id);
     } else { toast('કોઈ લોન નહીં','var(--red)'); return; }
   } else {
     const ex = db.loans.find(l=>l.person===p&&l.type===t);
     if(ex) ex.rem+=a; else db.loans.push({id:Date.now(),person:p,type:t,rem:a});
     db.banks[b]+=(t==='Taken'?a:-a);
-    db.entries.unshift({id:Date.now(),date:new Date().toISOString().split('T')[0],cat:`Loan ${t}: ${p}`,note:'New Loan',bank:b,amt:a,type:(t==='Taken'?'Income':'Expense'),isLoan:true});
+    db.entries.unshift({id:Date.now(),date:today,cat:`Loan ${t}: ${p}`,note:(loanMode==='total'?'Total advance (difference)':'New Loan'),bank:b,amt:a,type:(t==='Taken'?'Income':'Expense'),isLoan:true});
   }
-  save(); document.getElementById('loanAmt').value='';
+  save();
+  document.getElementById('loanAmt').value='';
+  document.getElementById('loanNewName').value='';
+  renderBanks();
+  const ps=document.getElementById('loanPersonSelect'); if(ps) ps.value=p;
+  loanFormUpdate();
   toast('✓ લોન સેવ!', 'var(--gold)');
 }
-
 function renderLoanSummary() {
   const mkSection = (type, title, cls) => {
     const items = db.loans.filter(l=>l.type===type);
@@ -3331,12 +3341,12 @@ function renderCardSec(){
   });
   const sum = k => rows.filter(r=>r.k===k).reduce((s,r)=>s+r.e.amt,0);
   const S = {spend:sum('spend'), cash:sum('cash')+sum('out'), charge:sum('charge'), pay:sum('pay'), refund:sum('refund')};
-  const statBox = (l,v,col) => `<div class="cs-stat"><div class="l">${l}</div><div class="v" style="color:${col}">₹${fmt(v)}</div></div>`;
+  const statBox = (l,v,col,t) => `<div class="cs-stat cs-tap" onclick="ccmOpen('${t}')"><span class="cs-plus">＋</span><div class="l">${l}</div><div class="v" style="color:${col}">₹${fmt(v)}</div></div>`;
   statsEl.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
-    ${statBox('🛍 ખરીદી / ખર્ચ', S.spend, 'var(--red)')}
-    ${statBox('💵 કેશ ઉપાડ', S.cash, '#c4820a')}
-    ${statBox('🧾 ચાર્જ', S.charge, 'var(--red)')}
-    ${statBox('💳 ભરપાઈ', S.pay, 'var(--green)')}
+    ${statBox('🛍 ખરીદી / ખર્ચ', S.spend, 'var(--red)','spend')}
+    ${statBox('💵 કેશ ઉપાડ', S.cash, '#c4820a','cash')}
+    ${statBox('🧾 ચાર્જ', S.charge, 'var(--red)','charge')}
+    ${statBox('💳 ભરપાઈ', S.pay, 'var(--green)','pay')}
   </div>`;
 
   if(kindF) rows = rows.filter(r=>r.k===kindF);
@@ -3381,6 +3391,133 @@ function ccBoxesReset(){
     we.style.display='none'; be.classList.remove('open'); be.innerHTML='💳 Credit Card &nbsp;▼';
   });
 }
+
+// ═══════════════════════════════════════════════
+// 💳 કાર્ડ સેક્શન — ચાર ક્વિક એક્શન (ખર્ચ / કેશ ઉપાડ / ચાર્જ / ભરપાઈ)
+// ═══════════════════════════════════════════════
+let ccmType = '';
+function ccmToday(){ return new Date().toISOString().split('T')[0]; }
+function ccmCardOpts(){
+  const sel = (document.getElementById('csCard')||{}).value;
+  return ccCards().map(c=>`<option${c.name===sel?' selected':''}>${escH(c.name)}</option>`).join('');
+}
+function ccmOpen(type){
+  if(!ccCards().length){ toast('પહેલા સેટિંગ્સમાં Credit Card ઉમેરો','var(--red)'); return; }
+  ccmType = type;
+  const T = {spend:['🛍','ખર્ચ એન્ટ્રી'], cash:['💵','કેશ ઉપાડ'], charge:['🧾','કાર્ડ ચાર્જ'], pay:['💳','કાર્ડ ભરપાઈ']}[type];
+  const card = `<div><label class="field-label">કયું કાર્ડ</label><select id="ccmCard" onchange="ccmInfo()">${ccmCardOpts()}</select></div>`;
+  const bank = lbl => `<div><label class="field-label">${lbl}</label><select id="ccmBank">${getBankOptions()}</select></div>`;
+  const dateF = `<div><label class="field-label">તારીખ</label><input type="date" id="ccmDate" value="${ccmToday()}"></div>`;
+  const amtF = l => `<div><label class="field-label">${l}</label><input type="number" inputmode="decimal" id="ccmAmt" placeholder="0.00" oninput="ccmInfo()"></div>`;
+  let h = `<div class="ccm-head"><span>${T[0]} ${T[1]}</span><button class="ccm-x" onclick="ccmClose()">✕</button></div>`;
+  if(type==='spend'){
+    h += `<div class="form-row">${card}<div><label class="field-label">કેટેગરી</label><select id="ccmCat">${db.cats.exp.map(c=>`<option>${escH(c)}</option>`).join('')}</select></div></div>
+      <div id="ccmInfo" style="font-size:12px;color:var(--text-mid);margin:2px 0 10px"></div>
+      <div class="form-row">${amtF('રકમ (₹)')}${dateF}</div>
+      <div class="form-row full"><div><label class="field-label">નોંધ</label><input type="text" id="ccmNote" placeholder="વૈકલ્પિક"></div></div>`;
+  } else if(type==='charge'){
+    h += `<div class="form-row full">${card}</div>
+      <div id="ccmInfo" style="font-size:12px;color:var(--text-mid);margin:2px 0 10px"></div>
+      <label class="field-label">ચાર્જનો પ્રકાર</label>
+      <div class="ccm-chips">${['વાર્ષિક ફી','લેટ ફી','વ્યાજ','GST','બીજો ચાર્જ'].map((x,i)=>`<button type="button" onclick="ccmPick(this)" ${i==0?'data-on="1" style="background:#6c47d9;color:#fff"':''}>${x}</button>`).join('')}</div>
+      <div class="form-row">${amtF('ચાર્જ રકમ (₹)')}${dateF}</div>
+      <div class="form-row full"><div><label class="field-label">નોંધ</label><input type="text" id="ccmNote" placeholder="વૈકલ્પિક"></div></div>`;
+  } else if(type==='cash'){
+    const p = db.cwPref || {mode:'pct',val:'',min:''};
+    h += `<div class="form-row">${card}${bank('કઈ બેંકમાં જમા')}</div>
+      <div id="ccmInfo" style="font-size:12px;color:var(--text-mid);margin:2px 0 10px"></div>
+      <div class="form-row">${amtF('ઉપાડની રકમ (₹)')}${dateF}</div>
+      <div class="form-row"><div><label class="field-label">ચાર્જ કેવી રીતે</label><select id="ccmMode" onchange="ccmInfo()"><option value="pct"${p.mode==='pct'?' selected':''}>ટકા (%)</option><option value="flat"${p.mode==='flat'?' selected':''}>ફિક્સ રકમ (₹)</option></select></div>
+        <div><label class="field-label" id="ccmChgLbl">ચાર્જ (%)</label><input type="number" inputmode="decimal" id="ccmChg" value="${p.val||''}" placeholder="2.5" oninput="ccmInfo()"></div></div>
+      <div class="form-row full" id="ccmMinRow"><div><label class="field-label">ઓછામાં ઓછો ચાર્જ ₹ (વૈકલ્પિક)</label><input type="number" inputmode="decimal" id="ccmMin" value="${p.min||''}" placeholder="500" oninput="ccmInfo()"></div></div>
+      <div class="cw-prev" id="ccmPrev"></div>`;
+  } else {
+    h += `<div class="form-row">${card}${bank('કઈ બેંકમાંથી')}</div>
+      <div id="ccmInfo" style="font-size:12px;color:var(--text-mid);margin:2px 0 10px"></div>
+      <div class="form-row">${amtF('રકમ (₹)')}${dateF}</div>
+      <button class="btn btn-outline" onclick="ccmFull()" style="padding:10px;margin-bottom:10px">પૂરી બાકી રકમ ભરો</button>`;
+  }
+  document.getElementById('ccmFoot').innerHTML = `<button class="btn btn-blue" onclick="ccmSave()" style="background:linear-gradient(135deg,#6c47d9,#8a63f2);margin:0">${T[0]} &nbsp; સેવ કરો</button>`;
+  document.getElementById('ccmBody').innerHTML = h;
+  document.getElementById('ccmOv').classList.add('show');
+  document.getElementById('ccmBody').scrollTop=0;
+  ccmInfo();
+}
+function ccmClose(){ document.getElementById('ccmOv').classList.remove('show'); }
+function ccmPick(b){
+  b.parentNode.querySelectorAll('button').forEach(x=>{x.removeAttribute('data-on'); x.style.background=''; x.style.color='';});
+  b.setAttribute('data-on','1'); b.style.background='#6c47d9'; b.style.color='#fff';
+}
+function ccmFull(){
+  const c = ccByName(document.getElementById('ccmCard').value); if(!c) return;
+  document.getElementById('ccmAmt').value = c.used||0; ccmInfo();
+}
+function ccmCalc(){
+  const g = id => { const el=document.getElementById(id); return el ? (parseFloat(el.value)||0) : 0; };
+  const a=g('ccmAmt'), v=g('ccmChg'), mn=g('ccmMin');
+  const mode = document.getElementById('ccmMode').value;
+  let ch = mode==='pct' ? a*v/100 : v;
+  if(mode==='pct' && a>0 && mn>ch) ch = mn;
+  ch = Math.round(ch*100)/100;
+  return {a, ch, total:a+ch, mode, v, mn};
+}
+function ccmInfo(){
+  const info = document.getElementById('ccmInfo'); if(!info) return;
+  const c = ccByName(document.getElementById('ccmCard').value);
+  info.innerHTML = c ? `વપરાયેલ: <b style="color:var(--red)">₹${fmt(c.used||0)}</b> &nbsp;·&nbsp; બાકી લિમિટ: <b style="color:#6c47d9">₹${fmt(ccAvail(c))}</b>` : '';
+  if(ccmType==='cash'){
+    const pct = document.getElementById('ccmMode').value==='pct';
+    document.getElementById('ccmChgLbl').textContent = pct ? 'ચાર્જ (%)' : 'ચાર્જ (₹ ફિક્સ)';
+    document.getElementById('ccmMinRow').style.display = pct ? '' : 'none';
+    const r = ccmCalc(), pv = document.getElementById('ccmPrev');
+    if(!r.a){ pv.innerHTML='રકમ દાખલ કરો — ચાર્જ અને કાર્ડ પરનો કુલ બોજ અહીં દેખાશે.'; return; }
+    const over = c && r.total > ccAvail(c);
+    pv.innerHTML = `બેંકમાં જમા થશે: <b style="color:var(--green)">₹${fmt(r.a)}</b><br>ચાર્જ: <b style="color:var(--red)">₹${fmt(r.ch)}</b> <span style="color:var(--text-dim)">(${(r.ch/r.a*100).toFixed(2)}%)</span><br>કાર્ડ પર કુલ વપરાશે: <b style="color:#6c47d9">₹${fmt(r.total)}</b>${over?'<br><b style="color:var(--red)">⚠ લિમિટ કરતાં વધુ!</b>':''}`;
+  }
+}
+function ccmSave(){
+  const val = id => { const el=document.getElementById(id); return el ? el.value : ''; };
+  const cn = val('ccmCard'), c = ccByName(cn);
+  const d = val('ccmDate') || ccmToday();
+  const a = parseFloat(val('ccmAmt'));
+  if(!c){ toast('કાર્ડ પસંદ કરો','var(--red)'); return; }
+  if(!a || a<=0){ toast('રકમ દાખલ કરો','var(--red)'); return; }
+  const id = Date.now();
+  if(ccmType==='spend'){
+    if(a > ccAvail(c)){ toast('લિમિટ પૂરી! બાકી લિમિટ ₹'+fmt(ccAvail(c)),'var(--red)'); return; }
+    db.entries.unshift({id, date:d, cat:val('ccmCat'), note:val('ccmNote')||'-', bank:cn, amt:a, type:'Expense'});
+    applyBankDelta(cn, -a);
+    save(); toast(`✓ ₹${fmt(a)} ખર્ચ સેવ થયું`, '#6c47d9');
+  } else if(ccmType==='charge'){
+    if(a > ccAvail(c)){ toast('લિમિટ પૂરી! બાકી લિમિટ ₹'+fmt(ccAvail(c)),'var(--red)'); return; }
+    const on = document.querySelector('#ccmBody .ccm-chips button[data-on]');
+    const kind = on ? on.textContent : 'કાર્ડ ચાર્જ';
+    const n = val('ccmNote');
+    db.entries.unshift({id, date:d, cat:'કાર્ડ ચાર્જ · '+kind, note:n||kind, bank:cn, amt:a, type:'Expense', isCardCharge:true});
+    applyBankDelta(cn, -a);
+    save(); toast(`✓ ₹${fmt(a)} ચાર્જ ઉમેરાયો`, '#6c47d9');
+  } else if(ccmType==='cash'){
+    const bn = val('ccmBank'); if(!bn){ toast('બેંક પસંદ કરો','var(--red)'); return; }
+    const r = ccmCalc();
+    if(r.total > ccAvail(c)){ toast('લિમિટ પૂરી! બાકી લિમિટ ₹'+fmt(ccAvail(c)),'var(--red)'); return; }
+    applyBankDelta(cn, -r.a); applyBankDelta(bn, +r.a);
+    db.entries.unshift({id, date:d, cat:`Transfer: ${cn}➔${bn}`, note:'કેશ ઉપાડ', bank:'Transfer', amt:r.a, type:'Transfer', tfFrom:cn, tfTo:bn, isCardCash:true});
+    if(r.ch>0){
+      applyBankDelta(cn, -r.ch);
+      db.entries.unshift({id:id+1, date:d, cat:'કાર્ડ ચાર્જ (કેશ ઉપાડ)', note:`₹${fmt(r.a)} કેશ ઉપાડનો ચાર્જ`, bank:cn, amt:r.ch, type:'Expense', isCardCharge:true, cashId:id});
+    }
+    db.cwPref = {mode:r.mode, val:r.v, min:r.mn};
+    save(); toast(`✓ ₹${fmt(r.a)} કેશ ઉપાડ સેવ (ચાર્જ ₹${fmt(r.ch)})`, '#6c47d9');
+  } else {
+    const bn = val('ccmBank'); if(!bn){ toast('બેંક પસંદ કરો','var(--red)'); return; }
+    if(a > (c.used||0)){ toast('કાર્ડની બાકી રકમ માત્ર ₹'+fmt(c.used||0)+' છે','var(--red)'); return; }
+    applyBankDelta(bn, -a); applyBankDelta(cn, +a);
+    db.entries.unshift({id, date:d, cat:`Transfer: ${bn}➔${cn}`, note:'કાર્ડ ભરપાઈ', bank:'Transfer', amt:a, type:'Transfer', tfFrom:bn, tfTo:cn, isCardPay:true});
+    save(); toast(`✓ ${cn} માં ₹${fmt(a)} ભરપાઈ થયું`, '#6c47d9');
+  }
+  ccmClose();
+}
+
 // NAV
 function showSec(id) {
   ccBoxesReset();
